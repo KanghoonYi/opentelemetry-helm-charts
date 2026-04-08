@@ -1,0 +1,28 @@
+namespaceOverride: ""
+
+replicaCount: 1
+
+## The number of old history to retain to allow rollback.
+##
+revisionHistoryLimit: 10
+
+## Provide a name in place of opentelemetry-operator (includes the chart's release name).
+##
+nameOverride: ""
+
+## Fully override the name (excludes the chart's release name).
+##
+fullnameOverride: ""
+
+manager:
+  collectorImage:
+    repository: "otel/opentelemetry-collector-contrib"
+    tag: "0.149.0"
+    pullPolicy: "IfNotPresent"
+
+admissionWebhooks:
+  certManager:
+    enabled: false
+
+  autoGenerateCert:
+    enabled: true
